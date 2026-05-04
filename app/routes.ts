@@ -46,11 +46,10 @@ export default [
 
   layout("core/layouts/navigation.layout.tsx", [
     route("/auth/confirm", "features/auth/screens/confirm.tsx"),
-    index("features/home/screens/home.tsx"),
     route("/error", "core/screens/error.tsx"),
     layout("core/layouts/public.layout.tsx", [
-      // Routes that should only be visible to unauthenticated users.
-      route("/login", "features/auth/screens/login.tsx"),
+      // 인증 관련 경로는 public layout 아래에 둔다
+      route("/login", "routes/login.tsx"),
       route("/join", "features/auth/screens/join.tsx"),
       ...prefix("/auth", [
         route("/api/resend", "features/auth/api/resend.tsx"),
@@ -72,23 +71,15 @@ export default [
         ]),
       ]),
     ]),
-    layout("core/layouts/private.layout.tsx", { id: "private-auth" }, [
-      ...prefix("/auth", [
-        route(
-          "/forgot-password/create",
-          "features/auth/screens/new-password.tsx",
-        ),
-        route("/email-verified", "features/auth/screens/email-verified.tsx"),
-      ]),
-      // Routes that should only be visible to authenticated users.
-      route("/logout", "features/auth/screens/logout.tsx"),
-    ]),
-    route("/contact", "features/contact/screens/contact-us.tsx"),
-    ...prefix("/payments", [
-      route("/checkout", "features/payments/screens/checkout.tsx"),
-      layout("core/layouts/private.layout.tsx", { id: "private-payments" }, [
-        route("/success", "features/payments/screens/success.tsx"),
-        route("/failure", "features/payments/screens/failure.tsx"),
+    layout("core/layouts/private.layout.tsx", [
+      index("features/home/screens/home.tsx"),
+      route("/contact", "features/contact/screens/contact-us.tsx"),
+      ...prefix("/payments", [
+        route("/checkout", "features/payments/screens/checkout.tsx"),
+        layout("core/layouts/private.layout.tsx", { id: "private-payments" }, [
+          route("/success", "features/payments/screens/success.tsx"),
+          route("/failure", "features/payments/screens/failure.tsx"),
+        ]),
       ]),
     ]),
   ]),
