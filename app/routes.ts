@@ -18,6 +18,7 @@ import {
 export default [
   route("/robots.txt", "core/screens/robots.ts"),
   route("/sitemap.xml", "core/screens/sitemap.ts"),
+  index("features/home/screens/home.tsx"),
   ...prefix("/debug", [
     // You should delete this in production.
     route("/sentry", "debug/sentry.tsx"),
@@ -72,7 +73,6 @@ export default [
       ]),
     ]),
     layout("core/layouts/private.layout.tsx", [
-      index("features/home/screens/home.tsx"),
       route("/contact", "features/contact/screens/contact-us.tsx"),
       ...prefix("/payments", [
         route("/checkout", "features/payments/screens/checkout.tsx"),

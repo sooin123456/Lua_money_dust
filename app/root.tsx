@@ -77,22 +77,6 @@ export const links: Route.LinksFunction = () => [
  * @returns Object containing theme and locale preferences
  */
 export async function loader({ request }: Route.LoaderArgs) {
-  // Validate that all required Supabase environment variables are present
-  // This prevents the application from starting with incomplete configuration
-  if (
-    !process.env.DATABASE_URL ||
-    !process.env.SUPABASE_URL ||
-    !process.env.SUPABASE_ANON_KEY ||
-    !process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.DATABASE_URL === "" ||
-    process.env.SUPABASE_URL === "" ||
-    process.env.SUPABASE_ANON_KEY === "" ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY === ""
-  ) {
-    throw new Error("Missing Supabase environment variables");
-  }
-
-  // Concurrently load theme and locale preferences for better performance
   const [{ getTheme }, locale] = await Promise.all([
     themeSessionResolver(request),
     i18next.getLocale(request),
