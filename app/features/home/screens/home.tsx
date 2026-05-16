@@ -1,13 +1,23 @@
 import { useMemo, useState } from "react";
 
 const categoryMeta = {
-  ott: { label: "OTT", color: "bg-[#ff8d72]", shape: "rounded-[28%]" },
-  shopping: { label: "쇼핑", color: "bg-[#8ddcc4]", shape: "rounded-[38%_22%_42%_24%]" },
-  mobile: { label: "통신", color: "bg-[#91b8ff]", shape: "rounded-full" },
-  insurance: { label: "보험", color: "bg-[#bda5ff]", shape: "rounded-[42%]" },
-  app: { label: "앱", color: "bg-[#ffd56f]", shape: "rounded-[30%]" },
-  membership: { label: "멤버십", color: "bg-[#ffacd1]", shape: "rounded-full" },
+  ott: { label: "OTT", position: "46% 54%" },
+  shopping: { label: "쇼핑", position: "68% 58%" },
+  mobile: { label: "통신", position: "79% 58%" },
+  insurance: { label: "보험", position: "46% 54%" },
+  app: { label: "앱", position: "16% 54%" },
+  membership: { label: "멤버십", position: "90% 58%" },
 } as const;
+
+const MEONJI_CONCEPT_IMAGE = "/assets/meonji-concept.png";
+
+function meonjiCropStyle(position: string, size = "360%") {
+  return {
+    backgroundImage: `url(${MEONJI_CONCEPT_IMAGE})`,
+    backgroundPosition: position,
+    backgroundSize: size,
+  };
+}
 
 type Category = keyof typeof categoryMeta;
 
@@ -82,17 +92,17 @@ function DustCharacter({ dust, selected }: { dust: Dust; selected: boolean }) {
         dust.sleeping ? "opacity-45" : "opacity-100",
       ].join(" ")}
     >
-      <div
-        className={[
-          "relative h-14 w-16 shadow-[inset_8px_8px_0_rgba(255,255,255,0.22),inset_-9px_-10px_0_rgba(0,0,0,0.1),0_16px_20px_rgba(0,0,0,0.25)]",
-          meta.color,
-          meta.shape,
-        ].join(" ")}
-      >
-        <span className="absolute right-2 top-2 h-4 w-4 rounded-full bg-white/60" />
-        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-black text-slate-800">
-          {dust.sleeping ? "-_-" : "•_•"}
-        </span>
+      <div className="relative h-16 w-16 overflow-hidden rounded-[22px] bg-[#111a2f] shadow-[0_14px_24px_rgba(0,0,0,0.28)] ring-1 ring-white/10">
+        <div
+          aria-hidden="true"
+          className="h-full w-full bg-cover bg-no-repeat"
+          style={meonjiCropStyle(meta.position)}
+        />
+        {dust.sleeping ? (
+          <span className="absolute inset-x-2 bottom-2 rounded-full bg-slate-950/70 px-1 py-0.5 text-[10px] font-black text-slate-200">
+            zzz
+          </span>
+        ) : null}
       </div>
       <strong className="mt-2 max-w-full truncate text-xs">{dust.name}</strong>
       <span className="text-[11px] text-slate-300">{formatWon(dust.amount)}</span>
@@ -152,10 +162,12 @@ export default function Home() {
     <main className="min-h-screen bg-[#15171b] px-4 py-5 text-white">
       <section className="mx-auto flex min-h-[740px] w-full max-w-[390px] flex-col overflow-hidden rounded-[28px] bg-[#071126] shadow-2xl ring-1 ring-white/10">
         <header className="flex items-center gap-3 px-5 pb-3 pt-5">
-          <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-[#7c39ff] to-[#b348f3] shadow-lg shadow-violet-950/40">
-            <div className="relative h-6 w-7 rounded-[48%_52%_42%_42%] bg-white">
-              <span className="absolute left-2 top-2 h-1 w-1 rounded-full bg-violet-600 shadow-[8px_-2px_0_#7c39ff]" />
-            </div>
+          <div className="h-12 w-12 overflow-hidden rounded-2xl bg-gradient-to-br from-[#5c37ff] to-[#aa45ff] shadow-lg shadow-violet-950/40 ring-1 ring-white/15">
+            <div
+              aria-hidden="true"
+              className="h-full w-full bg-cover bg-no-repeat"
+              style={meonjiCropStyle("6% 50%", "270%")}
+            />
           </div>
           <div>
             <h1 className="text-lg font-black leading-tight">돈 먹는 먼지</h1>
@@ -165,16 +177,25 @@ export default function Home() {
 
         <div className="flex-1 overflow-y-auto px-5 pb-24">
           <section className="rounded-2xl bg-white/8 p-4 ring-1 ring-white/10">
-            <p className="text-xs font-bold text-slate-300">
-              이번 달, 먼지들이 먹은 돈
-            </p>
-            <div className="mt-2 flex items-end justify-between gap-3">
-              <strong className="text-4xl font-black tracking-tight">
-                {formatWon(activeTotal)}
-              </strong>
-              <span className="pb-1 text-right text-xs text-slate-300">
-                하루 {formatWon(Math.round(activeTotal / 30))}
-              </span>
+            <div className="flex items-center gap-4">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-3xl bg-[#0b1730] ring-1 ring-white/10">
+                <div
+                  aria-hidden="true"
+                  className="h-full w-full bg-cover bg-no-repeat"
+                  style={meonjiCropStyle("47% 52%", "285%")}
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold text-slate-300">
+                  이번 달, 먼지들이 먹은 돈
+                </p>
+                <strong className="mt-2 block text-4xl font-black tracking-tight">
+                  {formatWon(activeTotal)}
+                </strong>
+                <span className="mt-1 block text-xs text-slate-300">
+                  하루 {formatWon(Math.round(activeTotal / 30))}
+                </span>
+              </div>
             </div>
             {sleepingTotal > 0 ? (
               <p className="mt-3 text-sm font-bold text-emerald-200">
@@ -226,7 +247,7 @@ export default function Home() {
 
           <section className="mt-4 rounded-2xl bg-white/8 p-4 ring-1 ring-white/10">
             <div className="flex items-start justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-bold text-slate-400">
                   선택한 먼지
                 </p>
@@ -240,6 +261,13 @@ export default function Home() {
               <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-black">
                 {categoryMeta[selectedDust.category].label}
               </span>
+            </div>
+            <div className="mt-4 overflow-hidden rounded-2xl bg-[#09152d] ring-1 ring-white/10">
+              <div
+                aria-hidden="true"
+                className="h-32 w-full bg-cover bg-no-repeat"
+                style={meonjiCropStyle(categoryMeta[selectedDust.category].position, "210%")}
+              />
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2">
               <button
