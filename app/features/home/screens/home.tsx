@@ -184,18 +184,18 @@ export default function Home() {
           </section>
 
           <section className="mt-4 rounded-2xl bg-gradient-to-br from-[#263a69] to-[#142347] p-4 ring-1 ring-white/10">
-            <p className="text-xs font-bold text-slate-300">연동 미리보기</p>
-            <h2 className="mt-1 text-xl font-black">오픈뱅킹으로 찾기</h2>
+            <p className="text-xs font-bold text-slate-300">샘플 미리보기</p>
+            <h2 className="mt-1 text-xl font-black">내 먼지 샘플 찾기</h2>
             <p className="mt-2 text-sm leading-6 text-slate-300">
-              계좌와 카드 결제 내역에서 반복되는 구독료를 찾아 먼지방에
-              넣어요.
+              실제 금융정보를 조회하지 않는 데모예요. 제출 전에는 승인된
+              연동 방식으로 바꿔요.
             </p>
             <button
               className="mt-4 h-11 w-full rounded-full bg-gradient-to-r from-[#7b5cff] to-[#31d89b] font-black"
               type="button"
               onClick={detectSubscriptions}
             >
-              {detected ? "새 먼지 확인 완료" : "자동으로 찾기"}
+              {detected ? "샘플 먼지 확인 완료" : "샘플 먼지 불러오기"}
             </button>
           </section>
 
@@ -253,7 +253,7 @@ export default function Home() {
                 className="h-12 rounded-2xl bg-white/12 text-sm font-black text-white ring-1 ring-white/10"
                 type="button"
               >
-                해지 도우미
+                해지 순서 보기
               </button>
             </div>
             <p className="mt-3 text-xs leading-5 text-slate-400">

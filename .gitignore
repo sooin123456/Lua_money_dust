@@ -1,6 +1,8 @@
 node_modules
 build
 .react-router
+.granite
+*.ait
 .env
 .env.*
 !.env.example

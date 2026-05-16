@@ -41,18 +41,33 @@ npm run typecheck
 npm run build
 ```
 
+Toss bundle preparation:
+
+```bash
+npm run toss:build
+```
+
+The generated `.ait` bundle is uploaded through Apps in Toss console, or deployed with `ait deploy` after a console API key is issued.
+
 ## Current App Scope
 
 The active route map is intentionally small for the MVP:
 
 - `/`: Money Dust miniapp
-- `/robots.txt`
-- `/sitemap.xml`
+- `/robots.txt` is served as a static public file.
+- `/sitemap.xml` is served as a static public file.
 
 The larger `Lua_template` auth, user, payment, blog, email, and e2e code remains in the tree for later reuse, but it is not routed into this MVP yet.
+
+## Toss Submission Prep
+
+- `@apps-in-toss/web-framework@2.5.1` is installed.
+- `granite.config.ts` declares the WebView miniapp bundle settings.
+- `docs/toss-launch-checklist.md` tracks the remaining console, review, and launch work.
 
 ## Next
 
 - Create the GitHub repo `sooin123456/Lua_money_dust`.
 - Push this local repo to that remote.
+- Register the Apps in Toss console app with the final immutable `appName`.
 - Confirm the Toss Apps in Toss API surface before implementing real financial data sync.
