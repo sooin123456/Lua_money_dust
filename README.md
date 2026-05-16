@@ -1,6 +1,6 @@
 # Lua_money_dust
 
-`돈 먹는 먼지` Toss miniapp MVP.
+`돈 먹는 먼지` / `Meonji` Toss miniapp MVP.
 
 This repo is the real app workspace created from `Lua_template` commit
 `99b69005bc52a821e9da58fdbc12f1546e4435b3`.
@@ -53,7 +53,7 @@ The generated `.ait` bundle is uploaded through Apps in Toss console, or deploye
 
 The active route map is intentionally small for the MVP:
 
-- `/`: Money Dust miniapp
+- `/`: Meonji miniapp
 - `/robots.txt` is served as a static public file.
 - `/sitemap.xml` is served as a static public file.
 

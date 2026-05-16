@@ -1,7 +1,7 @@
 import { defineConfig } from "@apps-in-toss/web-framework/config";
 
 export default defineConfig({
-  appName: "money-dust",
+  appName: "money-meonji",
   appType: "general",
   brand: {
     displayName: "돈 먹는 먼지",
